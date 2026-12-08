@@ -1,0 +1,10 @@
+// Users with many failed sign-ins in the last hour
+let threshold = 10;
+SigninLogs
+| where TimeGenerated > ago(1h)
+| where ResultType != "0"
+| summarize Failures = count(), IPs = make_set(IPAddress, 10), Apps = make_set(AppDisplayName, 5),
+            Reasons = make_set(ResultDescription, 5), Countries = make_set(tostring(LocationDetails.countryOrRegion), 5)
+          by UserPrincipalName
+| where Failures >= threshold
+| order by Failures desc

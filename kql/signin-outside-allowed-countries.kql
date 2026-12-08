@@ -1,0 +1,11 @@
+// Successful sign-ins from countries not on the AllowedCountries watchlist (falls back to a fixed list)
+let fallback = dynamic(["US"]);
+let fromWatchlist = toscalar(_GetWatchlist('AllowedCountries') | summarize make_set(tostring(SearchKey)));
+let allowedList = iff(array_length(fromWatchlist) > 0, fromWatchlist, fallback);
+SigninLogs
+| where TimeGenerated > ago(1h)
+| where ResultType == "0"
+| extend Country = tostring(LocationDetails.countryOrRegion), City = tostring(LocationDetails.city)
+| where isnotempty(Country) and not(set_has_element(allowedList, Country))
+| project TimeGenerated, UserPrincipalName, Country, City, IPAddress, AppDisplayName, ClientAppUsed,
+          DeviceName = tostring(DeviceDetail.displayName), ConditionalAccessStatus

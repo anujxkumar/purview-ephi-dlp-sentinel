@@ -1,0 +1,6 @@
+// DLP rule matches (needs Office 365 / Purview DLP data in the workspace)
+OfficeActivity
+| where TimeGenerated > ago(7d)
+| where Operation == "DLPRuleMatch"
+| summarize Matches = count() by Workload = OfficeWorkload, UserId
+| order by Matches desc
