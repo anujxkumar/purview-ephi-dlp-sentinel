@@ -3,6 +3,16 @@
 > **Use this when:** a healthcare-adjacent organisation needs to know **where electronic protected health information (ePHI) lives and where it moves** (email, OneDrive, SharePoint, Teams, endpoints), and wants alerts on suspicious sign-ins, without blocking work on day one.
 > **Platforms:** Microsoft Purview (Information Protection, DLP, Activity explorer, Content explorer, Compliance Manager), Microsoft Sentinel / Log Analytics, Entra ID sign-in logs; works alongside a third-party EDR  ·  **Effort:** 2–4 weeks incl. simulation  ·  **Risk:** Low in simulation, Medium when enforcing
 
+**At a glance**
+
+```mermaid
+flowchart LR
+  A["Exchange, SharePoint,<br/>OneDrive, Teams"] --> B["Purview sensitive<br/>info types for ePHI"]
+  B --> C["DLP policies<br/>test then enforce"]
+  C --> D["Alerts"]
+  D --> E["Microsoft Sentinel<br/>incidents"]
+```
+
 ## Contents
 - [Repository contents](#repository-contents)
 - [1. Overview & scope](#1-overview--scope)
