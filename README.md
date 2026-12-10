@@ -3,6 +3,13 @@
 > **Use this when:** a healthcare-adjacent organisation needs to know **where electronic protected health information (ePHI) lives and where it moves** (email, OneDrive, SharePoint, Teams, endpoints), and wants alerts on suspicious sign-ins, without blocking work on day one.
 > **Platforms:** Microsoft Purview (Information Protection, DLP, Activity explorer, Content explorer, Compliance Manager), Microsoft Sentinel / Log Analytics, Entra ID sign-in logs; works alongside a third-party EDR  ·  **Effort:** 2–4 weeks incl. simulation  ·  **Risk:** Low in simulation, Medium when enforcing
 
+> [!NOTE]
+> **In plain words:** Health information about patients has to be handled carefully. This guide first finds where that information lives and where it travels (email, OneDrive, SharePoint, Teams), watches quietly without blocking anyone, tunes the rules, and only then starts warning or blocking. It also raises alerts on suspicious sign-ins.
+>
+> **Who it helps:** Healthcare-related organisations.  
+> **What you end up with:** A clear view of where sensitive data is, sensible rules, and alerts on risky sign-ins.  
+> **Real-world size:** 2–4 weeks, including a watch-only period.
+
 **At a glance**
 
 ```mermaid
