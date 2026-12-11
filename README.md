@@ -141,6 +141,15 @@ DLP: set the policy to *Off* or back to simulation. Sentinel: disable the analyt
 
 ---
 
+## Symptoms and error messages this guide helps with
+
+If you searched for one of these, you're in the right place:
+
+- **Track ePHI with Microsoft Purview sensitive information types**: HIPAA-related classification.
+- **Purview DLP policy in simulation mode before enforcing**: Safe rollout.
+- **Activity explorer shows no data**: Auditing and licensing checks.
+- **Alert on risky sign-ins with Microsoft Sentinel**: Analytics rule.
+
 ## References
 **Microsoft Learn: Purview**
 - [Learn about DLP](https://learn.microsoft.com/purview/dlp-learn-about-dlp) · [Create and deploy a DLP policy](https://learn.microsoft.com/purview/dlp-create-deploy-policy) · [Simulation mode](https://learn.microsoft.com/purview/dlp-simulation-mode-learn)
